@@ -49,6 +49,7 @@ import dev.auroralaboratories.trailweight.data.TrailWeightDatabase
 import dev.auroralaboratories.trailweight.menuutils.GearListOptions
 import dev.auroralaboratories.trailweight.piechartutils.weightsByCategory
 import dev.auroralaboratories.trailweight.otherutils.formatWeight
+import dev.auroralaboratories.trailweight.otherutils.rememberShareText
 import io.github.dautovicharis.charts.PieChart
 import io.github.dautovicharis.charts.model.toChartDataSet
 import io.github.dautovicharis.charts.style.PieChartDefaults
@@ -83,6 +84,7 @@ fun GearListScreen(
     val categoryValues = categoryWeights.values.map { it.toFloat() }
     val sortedItems = items.sortedByDescending { it.weight ?: 0.0 }
     val totalWeight = categoryValues.sum()
+    val share = rememberShareText()
 
     val allCategories = listOf(
         "Backpack", "Clothing", "Cooking / Kitchen", "Dog supplies", "Electronics", "First aid",
@@ -143,12 +145,14 @@ fun GearListScreen(
                 color = MaterialTheme.colorScheme.onBackground
             )
             GearListOptions(
-                gearListId = gearList?.id ?: listId,
                 gearListName = gearList?.name,
                 onEditClick = { showEditListDialog = true },
                 onDelete = {
                     gearList?.let { viewModel.deleteGearList(it) }
                     navController.popBackStack()
+                },
+                onExportClick = {
+                    viewModel.exportText(setOf(listId)) { text -> share(text) }
                 }
             )
         }

@@ -1,6 +1,5 @@
 package dev.auroralaboratories.trailweight.menuutils
 
-import dev.auroralaboratories.trailweight.otherutils.rememberShareText
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -26,15 +25,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import dev.auroralaboratories.trailweight.data.GearViewModel
 import dev.auroralaboratories.trailweight.reusablemessages.ConfirmationMessage
 import dev.auroralaboratories.trailweight.uicomponents.AuroraButtonStyle
 
 /**
  * Overflow menu for a gear list: edit, export or delete.
  * @param modifier The modifier to apply to the menu button.
- * @param gearListId The ID of the gear list, used when exporting.
  * @param gearListName The name of the gear list, shown in the delete confirmation.
  * @param onEditClick The action to perform when Edit is clicked.
  * @param onDelete The action to perform when the user confirms deleting the list.
@@ -42,16 +38,16 @@ import dev.auroralaboratories.trailweight.uicomponents.AuroraButtonStyle
 @Composable
 fun GearListOptions(
     modifier: Modifier = Modifier,
-    gearListId: Long,
     gearListName: String?,
     onEditClick: () -> Unit,
     onDelete: () -> Unit,
+    onExportClick: () -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
     var showDeleteListWarning by remember { mutableStateOf(false) }
 
-    val viewModel: GearViewModel = viewModel()
-    val share = rememberShareText()
+
+
 
     val itemColors = MenuDefaults.itemColors(
         textColor = MaterialTheme.colorScheme.onSurface,
@@ -96,7 +92,7 @@ fun GearListOptions(
                 colors = itemColors,
                 onClick = {
                     expanded = false
-                    viewModel.exportText(setOf(gearListId)) { text -> share(text) }
+                    onExportClick()
                 }
             )
 
