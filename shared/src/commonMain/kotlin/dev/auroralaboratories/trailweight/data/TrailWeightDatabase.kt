@@ -14,7 +14,7 @@ import dev.auroralaboratories.trailweight.core.database.Converters
  * @see Database
  * @see TypeConverters
  */
-@Database(entities = [GearList::class, GearItem::class], version = 1, exportSchema = false)
+@Database(entities = [GearList::class, GearItem::class], version = 1, exportSchema = true)
 @TypeConverters(Converters::class)
 @ConstructedBy(TrailWeightDatabaseConstructor::class)
 abstract class TrailWeightDatabase : RoomDatabase() {
