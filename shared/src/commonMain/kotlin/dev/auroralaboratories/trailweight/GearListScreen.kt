@@ -93,21 +93,21 @@ fun GearListScreen(
     )
 
     val basePieColors = listOf(
-        Color(0xFFE05C4B), // Tomato red
-        Color(0xFF3A86C8), // Steel blue
-        Color(0xFFF0A500), // Amber gold
-        Color(0xFF2DBF7F), // Emerald
-        Color(0xFF9B59B6), // Violet
-        Color(0xFFE8854A), // Burnt orange
-        Color(0xFF1A8C8C), // Teal
-        Color(0xFFD63E7A), // Raspberry
-        Color(0xFF5C9E3A), // Fern green
-        Color(0xFF6C7FD8), // Periwinkle
-        Color(0xFFC0392B), // Crimson
-        Color(0xFFF5D040), // Sunflower
-        Color(0xFF2E4FA3), // Cobalt
-        Color(0xFFA0522D), // Sienna
-        Color(0xFF4BC8D4), // Sky cyan
+        Color(0xFF3F69B5), // Navy blue
+        Color(0xFFD379A8), // Rose
+        Color(0xFFE1A635), // Amber gold
+        Color(0xFF358378), // Teal
+        Color(0xFF9F8BD1), // Lavender
+        Color(0xFFCB683E), // Terracotta
+        Color(0xFF89AA79), // Sage green
+        Color(0xFFB54A4F), // Crimson
+        Color(0xFF8A5893), // Plum
+        Color(0xFF69B3E3), // Sky blue
+        Color(0xFF8A7C32), // Olive
+        Color(0xFF7CCDDB), // Ice cyan
+        Color(0xFFF1B581), // Sand
+        Color(0xFF7677AE), // Slate violet
+        Color(0xFF649677), // Pine
     )
 
     val categoryColorMap = allCategories.zip(basePieColors).toMap()
